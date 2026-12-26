@@ -1,13 +1,13 @@
 // Builds assets/stats.svg from live GitHub data: contribution totals and a
 // last-year heatmap. No dependencies. Needs GITHUB_TOKEN (or GH_TOKEN).
 // Usage: GITHUB_TOKEN=... node scripts/stats.mjs [login]
-import { writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 const login = process.argv[2] || "illonaaddae";
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
 if (!token) throw new Error("Set GITHUB_TOKEN or GH_TOKEN");
 
-const query = `query($login:String!){user(login:$login){
+const query = `query($login:String!){viewer{login} user(login:$login){
   createdAt
   repositories(ownerAffiliations:OWNER, privacy:PUBLIC){totalCount}
   pullRequests(states:MERGED){totalCount}
@@ -27,8 +27,15 @@ const { data, errors } = await res.json();
 if (errors) throw new Error(errors.map((e) => e.message).join("; "));
 
 const u = data.user;
+if (!u) throw new Error(`No GitHub user ${login}`);
+// Only the account's own token can see its private work. Any other token would
+// quietly produce a much smaller card, so refuse instead of committing it.
+if (data.viewer.login.toLowerCase() !== login.toLowerCase())
+  throw new Error(`Token belongs to ${data.viewer.login}, not ${login}`);
 const cal = u.contributionsCollection.contributionCalendar;
 const days = cal.weeks.flatMap((w) => w.contributionDays);
+if (cal.totalContributions === 0 || days.length < 365)
+  throw new Error("Contribution calendar looks empty or partial; not writing the card");
 
 // Longest and current daily streaks.
 let longest = 0, run = 0;
@@ -41,11 +48,21 @@ for (let i = days.length - 1; i >= 0; i--) {
 }
 const activeDays = days.filter((d) => d.contributionCount > 0).length;
 
+const numbers = { contributions: cal.totalContributions, mergedPRs: u.pullRequests.totalCount, longest, activeDays };
+const statsPath = new URL("../assets/stats.json", import.meta.url);
+if (existsSync(statsPath)) {
+  const prev = JSON.parse(readFileSync(statsPath, "utf8"));
+  if (JSON.stringify(prev) === JSON.stringify(numbers)) { console.log("No change"); process.exit(0); }
+  // Merged PRs only ever grow. A drop means the token cannot see private repos.
+  if (numbers.mergedPRs < prev.mergedPRs * 0.9)
+    throw new Error(`Merged PRs fell from ${prev.mergedPRs} to ${numbers.mergedPRs}; the token probably cannot read private repos`);
+}
+
 const fmt = (n) => n.toLocaleString("en-US");
 const stats = [
   [fmt(cal.totalContributions), "contributions in the last year"],
   [fmt(u.pullRequests.totalCount), "pull requests merged, all time"],
-  [`${longest} days`, "longest streak"],
+  [`${longest} days`, "longest streak this year"],
   [`${activeDays} days`, `active, out of the last ${days.length}`],
 ];
 
@@ -82,14 +99,14 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" widt
     .v { font: 700 40px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #ffffff; }
     .l { font: 400 16px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #9cc9ef; }
     .f { font: 400 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #6b93b3; }
-    .rise { opacity: 0; animation: rise .8s ease-out forwards; }
-    .c { opacity: 0; animation: pop .4s ease-out forwards; }
+    .rise { animation: rise .8s ease-out both; }
+    .c { animation: pop .4s ease-out both; }
     @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-    @keyframes pop { to { opacity: 1; } }
-    @media (prefers-reduced-motion: reduce) { .rise, .c { animation: none; opacity: 1; } }
+    @keyframes pop { from { opacity: 0; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .rise, .c { animation: none; } }
   </style>
   <rect width="1200" height="360" rx="20" fill="url(#sbg)"/>
-  <text x="60" y="56" class="k">GITHUB ACTIVITY · LAST 12 MONTHS</text>
+  <text x="60" y="56" class="k">GITHUB ACTIVITY</text>
   ${statBlocks}
   ${cells}
   <text x="960" y="214" class="f">less</text>
@@ -102,4 +119,5 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" widt
 `;
 
 writeFileSync(new URL("../assets/stats.svg", import.meta.url), svg);
+writeFileSync(statsPath, JSON.stringify(numbers, null, 2) + "\n");
 console.log(desc);

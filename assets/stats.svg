@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-labelledby="st sd">
   <title id="st">Illona Addae on GitHub, by the numbers</title>
-  <desc id="sd">11,255 contributions in the last year, 1,620 pull requests merged, all time, 39 days longest streak, 282 days active, out of the last 371. Includes private work. Updated 2026-12-26.</desc>
+  <desc id="sd">11,255 contributions in the last year, 1,620 pull requests merged, all time, 39 days longest streak this year, 282 days active, out of the last 371. Includes private work. Updated 2026-12-26.</desc>
   <defs>
     <linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#03121c"/><stop offset="1" stop-color="#0b3a4f"/></linearGradient>
   </defs>
@@ -9,14 +9,14 @@
     .v { font: 700 40px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #ffffff; }
     .l { font: 400 16px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #9cc9ef; }
     .f { font: 400 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #6b93b3; }
-    .rise { opacity: 0; animation: rise .8s ease-out forwards; }
-    .c { opacity: 0; animation: pop .4s ease-out forwards; }
+    .rise { animation: rise .8s ease-out both; }
+    .c { animation: pop .4s ease-out both; }
     @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-    @keyframes pop { to { opacity: 1; } }
-    @media (prefers-reduced-motion: reduce) { .rise, .c { animation: none; opacity: 1; } }
+    @keyframes pop { from { opacity: 0; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .rise, .c { animation: none; } }
   </style>
   <rect width="1200" height="360" rx="20" fill="url(#sbg)"/>
-  <text x="60" y="56" class="k">GITHUB ACTIVITY · LAST 12 MONTHS</text>
+  <text x="60" y="56" class="k">GITHUB ACTIVITY</text>
   
   <g class="rise" style="animation-delay:0.1s">
     <text x="60" y="112" class="v">11,255</text>
@@ -28,7 +28,7 @@
   </g>
   <g class="rise" style="animation-delay:0.33999999999999997s">
     <text x="620" y="112" class="v">39 days</text>
-    <text x="620" y="140" class="l">longest streak</text>
+    <text x="620" y="140" class="l">longest streak this year</text>
   </g>
   <g class="rise" style="animation-delay:0.45999999999999996s">
     <text x="900" y="112" class="v">282 days</text>
