@@ -22,15 +22,15 @@ I care about the parts users never see but always feel: payments that settle exa
 ```yaml
 now:
   role:       Software Engineer @ AmaliTech            # React, TypeScript, REST, automated tests
-  shipping:   Client platforms for travel, food and engineering businesses
+  shipping:   Client platforms for travel and engineering businesses
   studying:   BSc Applied AI (IU) · BTech Computer Science (ATU)
   certified:  AWS Certified Cloud Practitioner
   open_to:    Frontend / full-stack roles and freelance builds
 ```
 
-## Client work: live in production
+## Featured work: live in production
 
-Each one was built end to end by me, from requirements to deployment. The case studies cover the problem, the decisions and what changed for the business.
+Each one was built end to end by me, from requirements to deployment. The client case studies cover the problem, the decisions and what changed for the business.
 
 <table>
   <tr>
@@ -43,20 +43,20 @@ Each one was built end to end by me, from requirements to deployment. The case s
       <p><a href="https://oceaniccoder.dev/projects/west-africa-wander"><b>Case study</b></a> · <a href="https://westafricawander.com">Live site</a></p>
     </td>
     <td width="33%" valign="top">
-      <a href="https://oceaniccoder.dev/projects/wittys-bite"><img src="./assets/projects/wittys-desktop-light.webp" alt="Witty's Bite ordering page" width="100%"></a>
-      <h3>Witty's Bite</h3>
-      <p>Office lunch ordering for a one-cook kitchen in Accra, replacing WhatsApp messages and a notebook. Visible cutoffs, guest checkout, card, Mobile Money or cash, and a phone-first kitchen dashboard.</p>
-      <p><sub>Sole engineer · first version shipped in 5 days</sub></p>
-      <p><code>Next.js</code> <code>TypeScript</code> <code>Postgres</code> <code>Azure</code> <code>Paystack</code></p>
-      <p><a href="https://oceaniccoder.dev/projects/wittys-bite"><b>Case study</b></a> · <a href="https://wittysbite.com">Live site</a></p>
-    </td>
-    <td width="33%" valign="top">
       <a href="https://oceaniccoder.dev/projects/craigtec-engineering"><img src="./assets/projects/craigtec-desktop-light.webp" alt="Craigtec Engineering home page" width="100%"></a>
       <h3>Craigtec Engineering</h3>
       <p>Website and business dashboard for an electrical and security firm serving clients abroad. Itemised quotes, typed-name acceptance, staged payments and bookings across two time zones.</p>
       <p><sub>Solo engineer · 3 days · HMAC-verified webhooks so every payment settles exactly once</sub></p>
       <p><code>Next.js</code> <code>TypeScript</code> <code>Postgres</code> <code>Drizzle</code> <code>Tailwind</code></p>
       <p><a href="https://oceaniccoder.dev/projects/craigtec-engineering"><b>Case study</b></a> · <a href="https://craigtecengineering.com">Live site</a></p>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://oceaniccoder.dev"><img src="./assets/projects/portfolio-desktop.webp" alt="oceaniccoder.dev home page" width="100%"></a>
+      <h3>oceaniccoder.dev</h3>
+      <p>My portfolio, and the business behind it. A custom CMS for projects and blog posts, call bookings, invoices and payments, and an assistant visitors can ask about my work.</p>
+      <p><sub>Designed and built by me · 300+ merged pull requests · 230 test files</sub></p>
+      <p><code>React</code> <code>TypeScript</code> <code>Vite</code> <code>Appwrite</code> <code>Azure</code></p>
+      <p><a href="https://oceaniccoder.dev"><b>Visit the site</b></a> · <a href="https://github.com/illonaaddae/Oceaniccoder-portfolio-v2">Code</a></p>
     </td>
   </tr>
 </table>
@@ -77,7 +77,6 @@ Most of my work happens in private client and company repositories, so the green
 | **Jammming** | Search Spotify, build a playlist and save it straight to your account. | React · Spotify Web API · OAuth 2.0 | [Live](https://jammming-six-kappa.vercel.app/) · [Code](https://github.com/illonaaddae/jammming) |
 | **Note-taking app** | Notes with cloud sync, tags, archiving and live search, in plain JavaScript. | JavaScript · Appwrite · Google OAuth | [Live](https://note-taking-web-app-beta.vercel.app/) · [Code](https://github.com/illonaaddae/Note-taking-web-app) |
 | **Media Library API** | REST API with file uploads and validation, layered routes → controllers → services → repositories. | TypeScript · Express · Zod · MongoDB | [Live](https://media-library-api-seven.vercel.app/) · [Code](https://github.com/illonaaddae/media-library-api) |
-| **oceaniccoder.dev** | My portfolio: a custom CMS, bookings, invoicing and serverless functions behind it. | React · TypeScript · Appwrite · Azure | [Live](https://oceaniccoder.dev) · [Code](https://github.com/illonaaddae/Oceaniccoder-portfolio-v2) |
 
 <p align="right"><a href="https://oceaniccoder.dev/projects">See everything on my portfolio →</a></p>
 
