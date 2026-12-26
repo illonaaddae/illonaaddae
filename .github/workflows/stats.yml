@@ -1,0 +1,49 @@
+name: Refresh GitHub stats card
+
+on:
+  schedule:
+    - cron: "17 5 * * 1" # Mondays 05:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stats
+  cancel-in-progress: true
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      HAS_TOKEN: ${{ secrets.STATS_TOKEN != '' }}
+    steps:
+      - name: Skip without a stats token
+        if: env.HAS_TOKEN != 'true'
+        run: echo "::notice::Add the STATS_TOKEN secret to refresh the card."
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.HAS_TOKEN == 'true'
+        with:
+          persist-credentials: true
+
+      # STATS_TOKEN must be Illona's own token with read access to her private
+      # repositories; the default GITHUB_TOKEN cannot see private work. The
+      # script refuses to write if the token belongs to someone else or the
+      # merged-PR count drops, so a weak token can't commit a smaller card.
+      - name: Build the card
+        if: env.HAS_TOKEN == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.STATS_TOKEN }}
+        run: node scripts/stats.mjs illonaaddae
+
+      - name: Commit if it changed
+        if: env.HAS_TOKEN == 'true'
+        run: |
+          git diff --quiet -- assets/stats.svg assets/stats.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/stats.svg assets/stats.json
+          git commit -m "chore(stats): refresh GitHub stats card"
+          git push
