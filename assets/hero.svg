@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="t d">
   <title id="t">Illona Addae</title>
-  <desc id="d">Illona Addae, also known as Oceaniccoder. Software engineer and Founder of Slint Tech, building technology for everyone.</desc>
+  <desc id="d">Illona Addae, also known as Oceaniccoder. Software engineer at AmaliTech and founder of SLINT Tech, building technology for everyone.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#03121c"/>
@@ -20,9 +20,9 @@
     <clipPath id="c0"><rect x="118" y="196" height="40" width="0">
       <animate attributeName="width" dur="16s" repeatCount="indefinite" keyTimes="0;0.09;0.2;0.24;1" values="0;274;274;0;0"/></rect></clipPath>
     <clipPath id="c1"><rect x="118" y="196" height="40" width="0">
-      <animate attributeName="width" dur="16s" repeatCount="indefinite" keyTimes="0;0.25;0.34;0.45;0.49;1" values="0;0;288;288;0;0"/></rect></clipPath>
+      <animate attributeName="width" dur="16s" repeatCount="indefinite" keyTimes="0;0.25;0.34;0.45;0.49;1" values="0;0;475;475;0;0"/></rect></clipPath>
     <clipPath id="c2"><rect x="118" y="196" height="40" width="0">
-      <animate attributeName="width" dur="16s" repeatCount="indefinite" keyTimes="0;0.5;0.59;0.7;0.74;1" values="0;0;475;475;0;0"/></rect></clipPath>
+      <animate attributeName="width" dur="16s" repeatCount="indefinite" keyTimes="0;0.5;0.59;0.7;0.74;1" values="0;0;288;288;0;0"/></rect></clipPath>
     <clipPath id="c3"><rect x="118" y="196" height="40" width="0">
       <animate attributeName="width" dur="16s" repeatCount="indefinite" keyTimes="0;0.75;0.84;0.95;0.99;1" values="0;0;360;360;0;0"/></rect></clipPath>
   </defs>
@@ -64,10 +64,10 @@
 
     <!-- status pill -->
     <g class="rise">
-      <rect x="80" y="44" width="352" height="34" rx="17" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.15"/>
+      <rect x="80" y="44" width="274" height="34" rx="17" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.15"/>
       <circle class="pulse" cx="102" cy="61" r="5" fill="#34d399"/>
       <circle cx="102" cy="61" r="5" fill="#34d399"/>
-      <text x="118" y="66" class="sans" font-size="15" fill="#d6e6f5" letter-spacing="0.3">Founder &amp; Executive Director · Slint Tech</text>
+      <text x="118" y="66" class="sans" font-size="15" fill="#d6e6f5" letter-spacing="0.3">Software Engineer · AmaliTech</text>
     </g>
 
     <!-- name -->
@@ -77,13 +77,13 @@
     <g class="rise rise3">
       <text x="80" y="224" class="mono" font-size="24" fill="#67e8f9">❯</text>
       <g clip-path="url(#c0)"><text x="118" y="224" class="mono" font-size="24" fill="#e6f0fa" textLength="274" lengthAdjust="spacingAndGlyphs">a.k.a. Oceaniccoder</text></g>
-      <g clip-path="url(#c1)"><text x="118" y="224" class="mono" font-size="24" fill="#e6f0fa" textLength="288" lengthAdjust="spacingAndGlyphs">Founder @ Slint Tech</text></g>
-      <g clip-path="url(#c2)"><text x="118" y="224" class="mono" font-size="24" fill="#e6f0fa" textLength="475" lengthAdjust="spacingAndGlyphs">Software Engineer · AI · Robotics</text></g>
+      <g clip-path="url(#c1)"><text x="118" y="224" class="mono" font-size="24" fill="#e6f0fa" textLength="475" lengthAdjust="spacingAndGlyphs">Software Engineer · AI · Robotics</text></g>
+      <g clip-path="url(#c2)"><text x="118" y="224" class="mono" font-size="24" fill="#e6f0fa" textLength="288" lengthAdjust="spacingAndGlyphs">Founder @ SLINT Tech</text></g>
       <g clip-path="url(#c3)"><text x="118" y="224" class="mono" font-size="24" fill="#e6f0fa" textLength="360" lengthAdjust="spacingAndGlyphs">Breaking barriers in tech</text></g>
       <rect class="caret" x="120" y="203" width="12" height="26" rx="2" fill="#67e8f9">
         <animate attributeName="x" dur="16s" repeatCount="indefinite"
           keyTimes="0;0.09;0.2;0.24;0.25;0.34;0.45;0.49;0.5;0.59;0.7;0.74;0.75;0.84;0.95;0.99;1"
-          values="120;398;398;120;120;412;412;120;120;599;599;120;120;484;484;120;120"/>
+          values="120;398;398;120;120;599;599;120;120;412;412;120;120;484;484;120;120"/>
       </rect>
     </g>
 

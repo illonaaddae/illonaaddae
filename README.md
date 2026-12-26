@@ -1,4 +1,4 @@
-<p align="center"><img src="./assets/hero.svg" alt="Illona Addae, also known as Oceaniccoder. Software engineer and Founder of Slint Tech, building technology for everyone." width="100%" /></p>
+<p align="center"><img src="./assets/hero.svg" alt="Illona Addae, also known as Oceaniccoder. Software engineer at AmaliTech and founder of SLINT Tech, building technology for everyone." width="100%" /></p>
 
 <p align="center">
   <a href="https://oceaniccoder.dev"><img alt="Portfolio: oceaniccoder.dev" src="https://img.shields.io/badge/Portfolio-oceaniccoder.dev-0e7490?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
@@ -22,7 +22,7 @@ I care about the parts users never see but always feel: payments that settle exa
 ```yaml
 now:
   role:       Software Engineer @ AmaliTech            # React, TypeScript, REST, automated tests
-  shipping:   Client platforms for travel and engineering businesses
+  building:   SLINT Tech's learning platform, plus client builds
   studying:   BSc Applied AI (IU) · BTech Computer Science (ATU)
   certified:  AWS Certified Cloud Practitioner
   open_to:    Frontend / full-stack roles and freelance builds
@@ -31,6 +31,39 @@ now:
 ## Featured work: live in production
 
 Each one was built end to end by me, from requirements to deployment. The client case studies cover the problem, the decisions and what changed for the business.
+
+### SLINT Tech: a free career platform for young Africans
+
+<a href="https://slinttech.org"><img src="./assets/projects/slint-site-desktop.webp" alt="SLINT Tech website: Your free path from first code to your first tech job" width="100%"></a>
+
+The nonprofit I founded, and the biggest thing I've built. Learners join one of nine career tracks, work in small squads, and get every project reviewed by an industry mentor until it's ready for employers. I lead the engineering and I'm the top contributor across the platform, its API and the website.
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <h4>🌍 The website</h4>
+      <p>The public front door: career tracks, how it works, partners and applications for the first cohort.</p>
+      <p><code>React</code> <code>Vite</code> <code>Tailwind</code></p>
+      <p><a href="https://slinttech.org"><b>slinttech.org</b></a></p>
+    </td>
+    <td width="33%" valign="top">
+      <h4>🎓 The learning platform</h4>
+      <p>One app with separate views for learners, mentors and squad leaders: lessons, courses, mentor reviews and sessions, plus coding practice judged in six languages (JavaScript, TypeScript, Python, C++, Rust, Java), each run in its own sandbox.</p>
+      <p><code>React</code> <code>TypeScript</code> <code>Rust (Loco)</code> <code>Postgres</code> <code>Azure</code></p>
+      <p><a href="https://app.slinttech.org"><b>app.slinttech.org</b></a></p>
+    </td>
+    <td width="33%" valign="top">
+      <h4>🛠️ The admin console</h4>
+      <p>Where the team runs the programme: applications and mentor onboarding, squads, curricula and practice problems, insights on who's falling quiet, emails, an audit log and cloud cost tracking.</p>
+      <p><code>Role-based access</code> <code>Audit log</code> <code>Playwright</code></p>
+      <p><sub>Staff only</sub></p>
+    </td>
+  </tr>
+</table>
+
+<sub>Shipped through protected branches and required checks, deployed to Azure with OpenID Connect so no deploy keys are stored. The code is private.</sub>
+
+### Client builds and my portfolio
 
 <table>
   <tr>
