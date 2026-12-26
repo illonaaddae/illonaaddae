@@ -109,11 +109,41 @@ Most of my work happens in private client and company repositories, so the green
 
 How I work: accessible by default (WCAG 2.2 AA), mobile first, tests before features, a review on every pull request, and secrets that never leave the server.
 
-## Where I'm heading: AI and machine learning
+## Learning in public: AI, machine learning and data
 
 <p align="center"><img src="./assets/ai-journey.svg" alt="My AI and Machine Learning journey: a robot waves hello next to a neural network. The path: Python, Data Engineering, Data Science, Machine Learning, Applied AI, Robotics." width="100%" /></p>
 
-I'm moving from Python into data engineering, data science, machine learning, applied AI and robotics, through a BSc in Applied AI and hands-on work like JobSeeker. I want to use them to improve how people learn.
+I'm learning machine learning, data science and AI in the open, with a degree, certifications and projects I can show. The goal is to use them to improve how people learn.
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <h4>🎓 Studying</h4>
+      <ul>
+        <li><b>BSc Applied Artificial Intelligence</b>, IU International University: machine learning, deep learning, NLP and computer vision</li>
+        <li><b>BTech Computer Science</b>, Accra Technical University: AI, machine learning and cloud computing</li>
+      </ul>
+    </td>
+    <td width="33%" valign="top">
+      <h4>📈 Working on now</h4>
+      <ul>
+        <li>Data engineering with SQL and Python (DataCamp)</li>
+        <li>Microsoft Fabric data engineering certification</li>
+        <li>Done: Intro and Intermediate Python (DataCamp), Introduction to AI (Google), Practical Prompt Engineering (Frontend Masters)</li>
+      </ul>
+    </td>
+    <td width="33%" valign="top">
+      <h4>🧪 Built with it</h4>
+      <ul>
+        <li><a href="https://github.com/illonaaddae/bcs404-titanic-data-science-project"><b>Titanic survival analysis</b></a>: EDA, statistical tests and logistic regression in Jupyter</li>
+        <li><a href="https://github.com/illonaaddae/Job_Seeker"><b>JobSeeker</b></a>: explainable job scoring and letters written with the Claude API</li>
+        <li><a href="https://github.com/illonaaddae/gini-app"><b>Gift Genie</b></a>: a conversational recommender on the OpenAI API</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+<p><code>Python</code> <code>pandas</code> <code>NumPy</code> <code>scikit-learn</code> <code>seaborn</code> <code>Jupyter</code> <code>SQL</code> <code>Claude API</code> <code>OpenAI API</code></p>
 
 ## Beyond the code
 
