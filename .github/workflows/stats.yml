@@ -1,0 +1,45 @@
+name: Refresh GitHub stats card
+
+on:
+  schedule:
+    - cron: "17 5 * * 1" # Mondays 05:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stats
+  cancel-in-progress: true
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      # A fine-grained token of Illona's with no repository access. It lets the
+      # card count private contributions; the default GITHUB_TOKEN cannot.
+      STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
+    steps:
+      - name: Skip without a stats token
+        if: env.STATS_TOKEN == ''
+        run: echo "::notice::Add the STATS_TOKEN secret to refresh the card."
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.STATS_TOKEN != ''
+        with:
+          persist-credentials: true
+
+      - name: Build the card
+        if: env.STATS_TOKEN != ''
+        run: GITHUB_TOKEN="$STATS_TOKEN" node scripts/stats.mjs illonaaddae
+
+      - name: Commit if it changed
+        if: env.STATS_TOKEN != ''
+        run: |
+          git diff --quiet assets/stats.svg && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/stats.svg
+          git commit -m "chore(stats): refresh GitHub stats card"
+          git push
